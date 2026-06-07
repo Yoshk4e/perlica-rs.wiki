@@ -11,7 +11,7 @@ A private server emulator for the alpha client, written in Rust.
 
 ## Resources
 
-- [Changelog](https://github.com/Yoshk4e/perlica-rs/blob/main/changelog.md)
-- [Contributing](https://github.com/Yoshk4e/perlica-rs/blob/main/CONTRIBUTING.md)
+- [Changelog](https://github.com/Yoshk4e/perlica-rs/blob/master/changelog.md)
+- [Contributing](https://github.com/Yoshk4e/perlica-rs/blob/master/CONTRIBUTING.md)
 - [Discord](https://discord.gg/BE7CwcesZp)
 - [Client Patch](https://github.com/Yoshk4e/beyond-patch-universal)
