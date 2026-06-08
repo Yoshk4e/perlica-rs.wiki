@@ -1,4 +1,5 @@
 # Perlica RS - Complete Installation Guide
+> 中国用户请参阅[此处](https://github.com/Yoshk4e/perlica-rs/wiki/Installation-(Beginner)-CN)
 ### *For people who have never touched a terminal in their life*
 
 > ️ **Heads up:** This server is under active development. Some things might be broken. That's normal. Join the [Discord](https://discord.gg/BE7CwcesZp) if you get stuck.
