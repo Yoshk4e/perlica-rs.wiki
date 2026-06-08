@@ -135,6 +135,106 @@ rustc --version
 
 > ️ **Mac 用户：** 如果出现缺少构建工具的错误，请运行 `xcode-select --install` 并重试。
 
+### 中国大陆用户：配置 Rust 镜像源
+
+如果您在中国大陆，由于网络原因，Rustup 安装和 Cargo 下载依赖可能会非常缓慢甚至失败。您需要配置国内镜像源来解决此问题。
+
+#### 配置 Rustup 镜像（安装 Rust 前）
+
+在运行 Rustup 安装命令**之前**，先设置环境变量以使用国内镜像。选择以下任一镜像：
+
+**RsProxy（字节跳动）：**
+
+**Windows（命令提示符）：**
+```
+set RUSTUP_DIST_SERVER=https://rsproxy.cn
+set RUSTUP_UPDATE_ROOT=https://rsproxy.cn/rustup
+```
+
+**Mac / Linux：**
+```
+export RUSTUP_DIST_SERVER=https://rsproxy.cn
+export RUSTUP_UPDATE_ROOT=https://rsproxy.cn/rustup
+```
+
+**清华大学镜像：**
+
+**Windows（命令提示符）：**
+```
+set RUSTUP_DIST_SERVER=https://mirrors.tuna.tsinghua.edu.cn/rustup
+set RUSTUP_UPDATE_ROOT=https://mirrors.tuna.tsinghua.edu.cn/rustup/rustup
+```
+
+**Mac / Linux：**
+```
+export RUSTUP_DIST_SERVER=https://mirrors.tuna.tsinghua.edu.cn/rustup
+export RUSTUP_UPDATE_ROOT=https://mirrors.tuna.tsinghua.edu.cn/rustup/rustup
+```
+
+设置完环境变量后，再按照上方 Windows 或 Mac & Linux 的步骤安装 Rust 即可。
+
+>  **提示：** 上述环境变量仅对当前终端窗口有效。如需永久生效，Windows 请在"系统属性 -> 环境变量"中添加用户变量；Mac / Linux 请将 `export` 命令添加到您的 `~/.bashrc` 或 `~/.zshrc` 文件中。
+
+#### 配置 Cargo 镜像（构建服务器前）
+
+Cargo 是 Rust 的包管理器，构建项目时会从 crates.io 下载依赖包。在国内，您需要配置 Cargo 使用国内镜像源，否则下载会非常缓慢。
+
+Rust 安装完成后，找到或创建 Cargo 的配置文件。文件路径为：
+
+- **Windows：** `C:\Users\你的用户名\.cargo\config.toml`
+- **Mac / Linux：** `~/.cargo/config.toml`
+
+用任意文本编辑器打开（若不存在则新建）该文件，添加以下内容（选择其中一个镜像即可）：
+
+**阿里云：**
+```toml
+[source.crates-io]
+replace-with = 'aliyun'
+
+[source.aliyun]
+registry = "sparse+https://mirrors.aliyun.com/crates.io-index/"
+```
+
+**中国科学技术大学：**
+```toml
+[source.crates-io]
+replace-with = 'ustc'
+
+[source.ustc]
+registry = "https://mirrors.ustc.edu.cn/crates.io-index"
+```
+
+**上海交通大学：**
+```toml
+[source.crates-io]
+replace-with = 'sjtu'
+
+[source.sjtu]
+registry = "https://mirrors.sjtug.sjtu.edu.cn/git/crates.io-index/"
+```
+
+**清华大学：**
+```toml
+[source.crates-io]
+replace-with = 'tuna'
+
+[source.tuna]
+registry = "https://mirrors.tuna.tsinghua.edu.cn/git/crates.io-index.git"
+```
+
+**RsProxy（字节跳动）：**
+```toml
+[source.crates-io]
+replace-with = 'rsproxy'
+
+[source.rsproxy]
+registry = "https://rsproxy.cn/crates.io-index"
+```
+
+> **提示：** `replace-with` 的值必须与下方 `[source.xxx]` 中的 `xxx` 一致。只需选择一个镜像源添加即可，无需全部添加。
+
+配置完成后，后续执行 `cargo build` 命令时将会自动使用国内镜像源下载依赖包。
+
 ---
 
 ## 6. 第 4 步 - 下载 Perlica RS
