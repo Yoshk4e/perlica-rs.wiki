@@ -426,4 +426,4 @@ cargo build --bin perlica-muip-server --release
 
 ---
 
-*Guide written for Perlica RS v0.2.0 - things may have changed. Check Discord for the latest.*
+*Guide written for Perlica RS v0.3.0 - things may have changed. Check Discord for the latest.*
