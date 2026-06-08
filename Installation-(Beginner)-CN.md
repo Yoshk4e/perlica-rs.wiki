@@ -525,4 +525,4 @@ cargo build --bin perlica-muip-server --release
 
 ---
 
-*本指南针对 Perlica RS v0.2.0 编写——相关内容可能已发生变更。请查看 Discord 以获取最新信息。*
+*本指南针对 Perlica RS v0.3.0 编写——相关内容可能已发生变更。请查看 Discord 以获取最新信息。*
